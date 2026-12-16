@@ -1,150 +1,84 @@
-<div align="center">
+[README.md](https://github.com/user-attachments/files/36444886/README.md)<div align="center">
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:e0f7fa,50:b2ebf2,100:e8f5e9&height=180&section=header&text=Benedict%20Lourduraj&fontSize=52&fontColor=1a1a2e&fontAlignY=38&desc=Bioinformatics%20%C3%97%20ML%20%C3%97%20Cloud%20Infrastructure&descSize=17&descAlignY=58&descColor=0d7377&animation=fadeIn"/>
+<img src="assets/header.svg" width="100%" alt="Benedict Lourduraj: Bioinformatics × Workflow Engineering × Cloud × ML"/>
 
-<a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=0D7377&center=true&vCenter=true&width=620&lines=M.Sc.+Bioinformatics+%40+Freie+Universit%C3%A4t+Berlin+%F0%9F%87%A9%F0%9F%87%AA;Fine-tuning+LLMs+for+Snakemake+Pipeline+Generation;Building+SnakeLLM+%F0%9F%90%8D+%E2%80%94+QLoRA+%C3%97+RAG+%C3%97+GCP;Variant+Effect+Prediction+with+AlphaGenome;Open+to+Werkstudent+Roles+in+Berlin" alt="Typing SVG"/>
-</a>
+<br/>
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-benedictl-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=0b1220)](https://linkedin.com/in/benedictl)
+[![Email](https://img.shields.io/badge/Email-benedict.lourdu-2dd4bf?style=for-the-badge&logo=gmail&logoColor=white&labelColor=0b1220)](mailto:benedict.lourdu@gmail.com)
+[![Portfolio](https://img.shields.io/badge/Portfolio-FU_Berlin-a78bfa?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=0b1220)](https://userpage.fu-berlin.de/benedil99/)
+[![Seqera](https://img.shields.io/badge/Seqera-Nextflow_certified-0DC09D?style=for-the-badge&logo=nextflow&logoColor=white&labelColor=0b1220)](https://github.com/BenedictL/nf-variant-calling)
+
+</div>
+
+<img src="assets/now.svg" width="100%" alt="Now: Werkstudent in the Genomic Epidemiology (GE) team at the Robert Koch Institute, M.Sc. Bioinformatics at FU Berlin, Seqera Nextflow certificates, open to Werkstudent roles"/>
+
+## `01` &nbsp;About
+
+I'm a bioinformatician who came in through infrastructure. Four years of **Azure cloud engineering at Accenture** taught me how production systems fail; now I bring that discipline to genomics.
+
+Today I'm a **Werkstudent in the Genomic Epidemiology (GE) team at the Robert Koch Institute**, alongside my **M.Sc. Bioinformatics at Freie Universität Berlin** (graduating Sep 2027).
+
+**Where I'm heading**
+
+- 🧬 **Clinical genomics & rare disease**: reading coding and non-coding variants together, not in isolation
+- 🔬 **Proteomics & multi-omics** as extra evidence layers on top of the genome
+- 📐 **ML × statistics**: models I can actually defend
+- ⚙️ **Reproducible workflows** (Nextflow, Snakemake, containers) as the backbone of all of it
+
+## `02` &nbsp;Featured work
+
+<p align="center">
+  <a href="https://github.com/BenedictL/SnakeLLM"><img src="assets/card-snakellm.svg" width="49%" alt="SnakeLLM"/></a>
+  <a href="https://github.com/BenedictL/nf-variant-calling"><img src="assets/card-nf-variant-calling.svg" width="49%" alt="nf-variant-calling"/></a>
+  <a href="https://github.com/BenedictL/VariantMind"><img src="assets/card-variantmind.svg" width="49%" alt="VariantMind"/></a>
+  <a href="https://github.com/BenedictL/HelixEvidence"><img src="assets/card-helixevidence.svg" width="49%" alt="HelixEvidence"/></a>
+  <a href="https://github.com/BenedictL/adenovirus-genome-pipeline"><img src="assets/card-adenovirus.svg" width="49%" alt="Adenovirus genome pipeline"/></a>
+  <a href="https://github.com/BenedictL/linux-observability-stack"><img src="assets/card-observability.svg" width="49%" alt="Linux observability stack"/></a>
+</p>
+
+## `03` &nbsp;Under the hood
+
+**[nf-variant-calling](https://github.com/BenedictL/nf-variant-calling)**: a Nextflow DSL2 pipeline I built stage by stage after the Seqera training. Every process has a `stub:` block, so the whole DAG can be checked in seconds; nf-test covers the full pipeline, single-end FASTP and the variant filter, and CI runs on every push.
+
+<a href="https://github.com/BenedictL/nf-variant-calling"><img src="assets/pipeline.svg" width="100%" alt="nf-variant-calling DAG: samplesheet to FASTP, BWA-MEM, samtools, bcftools, SnpEff, with FastQC and MultiQC reporting"/></a>
+
+**[SnakeLLM](https://github.com/BenedictL/SnakeLLM)**: can an LLM write a Snakemake pipeline you'd actually run? A *Plan* RAG picks the tools and their order, an *Execute* RAG grounds each one in a pinned BioContainers image, and the result is a pydantic-validated spec rendered to a Snakefile that must pass `snakemake --dry-run`. A benchmark harness compares models and RAG conditions; a QLoRA fine-tune of Qwen2.5-Coder-7B is the next arm.
+
+<a href="https://github.com/BenedictL/SnakeLLM"><img src="assets/snakellm.svg" width="100%" alt="SnakeLLM architecture: prompt, Plan RAG and Execute RAG, LLM, PipelineSpec, Snakefile"/></a>
+
+<details>
+<summary><b>More on my GitHub</b></summary>
+<br/>
+
+| Repo | What it is |
+|---|---|
+| [bioinformatics-bootcamp](https://github.com/BenedictL/bioinformatics-bootcamp) | Fundamentals from scratch: shell one-liners, a FASTQ parser, null and overdispersion simulations, Benjamini–Hochberg, Needleman–Wunsch alignment |
+| [adenovirus-genome-pipeline](https://github.com/BenedictL/adenovirus-genome-pipeline) | Snakemake: fastp → SPAdes → RagTag → MAFFT → IQ-TREE 2, with per-rule conda envs |
+| [linux-observability-stack](https://github.com/BenedictL/linux-observability-stack) | Prometheus · Grafana · Netdata · cAdvisor in one compose file |
+
+</details>
+
+## `04` &nbsp;Toolbox
+
+<img src="assets/stack.svg" width="100%" alt="Tech stack: Python, R, Bash, PowerShell, SQL, Nextflow, Snakemake, Azure, Google Cloud, Docker, PyTorch, Hugging Face, GATK, bcftools and more"/>
+
+## `05` &nbsp;Journey
+
+<img src="assets/timeline.svg" width="100%" alt="Timeline: B.Tech 2016, Accenture 2020, M.Sc. FU Berlin 2024, Robert Koch Institute 2026, Seqera certificates Nov 2026, M.Sc. expected Sep 2027"/>
+
+## `06` &nbsp;Commits, eaten by a snake 🐍
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/BenedictL/BenedictL/output/snake-dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/BenedictL/BenedictL/output/snake.svg"/>
+  <img alt="Contribution graph being eaten by a snake" src="https://raw.githubusercontent.com/BenedictL/BenedictL/output/snake.svg" width="100%"/>
+</picture>
 
 <br/><br/>
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/benedictl)
-[![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:benedict.lourdu@gmail.com)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/BenedictL)
-[![Portfolio](https://img.shields.io/badge/Portfolio-0a0e0f?style=for-the-badge&logo=firefox&logoColor=00e5a0)](https://userpage.fu-berlin.de/benedil99/)
-![Views](https://komarev.com/ghpvc/?username=BenedictL&style=for-the-badge&color=0d7377&label=PROFILE+VIEWS)
-
-</div>
-
----
-
-## 🧬 About Me
-
-> *"Bridging the gap between wet-lab biology and production-grade software engineering — one pipeline at a time."*
-
-I'm a **Senior Analyst turned Computational Biologist**, currently pursuing my **M.Sc. in Bioinformatics at Freie Universität Berlin** (Sep 2024). With **4 years at Accenture India** managing Azure cloud infrastructure at scale, I bring enterprise engineering discipline to biological research.
-
-My thesis project **SnakeLLM** asks: *can we fine-tune a small open-source LLM to generate reproducible Snakemake bioinformatics pipelines better than GPT-4o?*
-
-- 🐍 Fine-tuning **Qwen2.5-Coder-7B** via QLoRA/TRL on curated Snakemake pipeline datasets
-- 🔍 Two-stage **RAG pipeline** (ChromaDB + BM25 hybrid + BioContainers URI grounding)
-- 📊 Rigorous **360-run benchmark** comparing fine-tuned model vs. frontier LLMs
-- ☁️ Training on **GCP (G2/L4 GPU, spot instances)** with model versioning via GCS
-- 🔬 Side project: **Silent Mutation Re-Evaluator** — splicing-disrupting synonymous ClinVar variants via AlphaGenome
-
----
-
-## 🚀 Projects
-
-| Project | Description | Stack | Status |
-|---------|-------------|-------|--------|
-| 🐍 **[SnakeLLM](https://github.com/BenedictL/SnakeLLM)** | Fine-tuned LLM for Snakemake pipeline generation | `QLoRA` `TRL` `ChromaDB` `GCP` | ![Active](https://img.shields.io/badge/Active-2e7d32?style=flat-square) |
-| 🧬 **[VariantMind](https://github.com/BenedictL/VariantMind)** | CLI variant effect prediction with AlphaGenome | `gRPC` `AlphaGenome` `Jinja2` | ![Dev](https://img.shields.io/badge/In%20Dev-1565c0?style=flat-square) |
-| 💊 **[HelixEvidence](https://github.com/BenedictL/HelixEvidence)** | Gene therapy research agent (ClinVar, gnomAD, Ensembl) | `n8n` `ClinVar` `gnomAD` | ![Prototype](https://img.shields.io/badge/Prototype-6a1b9a?style=flat-square) |
-| 🔇 **Silent Mutation Re-Evaluator** | Disease-causing synonymous variants × splicing | `AlphaGenome` `ClinVar` | ![Research](https://img.shields.io/badge/Research-e65100?style=flat-square) |
-
----
-
-## 🛠️ Tech Stack
+<a href="mailto:benedict.lourdu@gmail.com"><img src="assets/footer.svg" width="100%" alt="Open to Werkstudent roles in computational biology, bioinformatics engineering, data and ML"/></a>
 
 <div align="center">
-
-**Bioinformatics & Genomics**
-
-![Snakemake](https://img.shields.io/badge/Snakemake-3776AB?style=flat-square&logo=python&logoColor=white)
-![AlphaGenome](https://img.shields.io/badge/AlphaGenome-4285F4?style=flat-square&logo=google&logoColor=white)
-![BioPython](https://img.shields.io/badge/BioPython-3776AB?style=flat-square&logo=python&logoColor=white)
-![GATK](https://img.shields.io/badge/GATK-E53935?style=flat-square&logoColor=white)
-![Nextflow](https://img.shields.io/badge/Nextflow-00BFA5?style=flat-square&logoColor=white)
-
-**ML / LLM Engineering**
-
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
-![HuggingFace](https://img.shields.io/badge/HuggingFace-FFD21E?style=flat-square&logo=huggingface&logoColor=black)
-![TRL/QLoRA](https://img.shields.io/badge/TRL%20%7C%20QLoRA-FF6F00?style=flat-square&logoColor=white)
-![ChromaDB](https://img.shields.io/badge/ChromaDB-00ACC1?style=flat-square&logoColor=white)
-![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=langchain&logoColor=white)
-
-**Cloud & Infrastructure**
-
-![GCP](https://img.shields.io/badge/GCP-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
-![Azure](https://img.shields.io/badge/Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
-![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=flat-square&logo=terraform&logoColor=white)
-
-**Languages**
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![R](https://img.shields.io/badge/R-276DC3?style=flat-square&logo=r&logoColor=white)
-![Rust](https://img.shields.io/badge/Rust-b7410e?style=flat-square&logo=rust&logoColor=white)
-![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-0277BD?style=flat-square&logo=postgresql&logoColor=white)
-
-</div>
-
----
-
----
-
-## 📊 GitHub Activity
-
-<div align="center">
-
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=BenedictL&theme=default&hide_border=true&ring=0d7377&fire=e07b39&currStreakLabel=0d7377&sideLabels=0d7377" alt="streak"/>
-
-<br/><br/>
-
-![Python](https://img.shields.io/badge/Python-Most%20Used-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Snakemake](https://img.shields.io/badge/Snakemake-Pipeline%20Dev-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-ML%20Research-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
-![GCP](https://img.shields.io/badge/GCP-Training%20Infra-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)
-
-</div>
-
----
-
-## 🧠 Research Interests
-
-```
-Variant Effect Prediction       ████████████████████  Splicing & ClinVar Analysis
-LLM Fine-tuning for Science     ████████████████░░░░  Domain-specific Code LLMs
-Workflow Automation             ███████████████░░░░░  Snakemake / Nextflow / RAG
-Single-cell Omics               ████████████░░░░░░░░  scRNA-seq / ATAC-seq
-Multi-omics Integration         ██████████░░░░░░░░░░  Genomics × Transcriptomics
-Cloud-Native Bioinformatics     █████████████████░░░  GCP / Azure / HPC
-```
-
----
-
-## 📅 Timeline
-
-| Period | Role | Organization |
-|--------|------|-------------|
-| Sep 2024 → Present | 🎓 M.Sc. Bioinformatics Student | Freie Universität Berlin 🇩🇪 |
-| 2020 → 2024 | 💼 Senior Analyst — Azure Cloud & IT Infrastructure | Accenture India 🇮🇳 |
-| 2016 → 2020 | 🏫 B.Tech Bioinformatics | Karunya Institute of Technology & Sciences 🇮🇳 |
-
----
-
-## 📚 Currently Exploring
-
-- 🔬 **Multi-omics integration** — joint genomics × transcriptomics × proteomics analysis
-- 🤖 **DPO / RLHF** — aligning domain LLMs for scientific code generation
-- 🦀 **Rust for Bioinformatics** — high-performance sequence processing
-- 🇩🇪 **German** — *Ich lerne Deutsch jeden Tag!*
-
----
-
-<div align="center">
-
-### 💬 Open to Werkstudent Roles in Berlin
-
-Computational biology · Bioinformatics engineering · ML/Data Science
-
-[![LinkedIn](https://img.shields.io/badge/Connect%20on%20LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/benedictl)
-[![Email](https://img.shields.io/badge/Send%20an%20Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:benedict.lourdu@gmail.com)
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:e8f5e9,50:b2ebf2,100:e0f7fa&height=120&section=footer"/>
-
+<sub>Every graphic here is a hand-built, self-hosted SVG, so nothing depends on third-party stats servers. 🇩🇪 <i>Ich lerne jeden Tag Deutsch.</i></sub>
 </div>
